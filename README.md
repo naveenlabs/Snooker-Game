@@ -1,191 +1,162 @@
-# Snooker Game
+<div align="center">
 
-[![Status: Complete](https://img.shields.io/badge/Status-Complete-green)]() [![p5.js](https://img.shields.io/badge/p5.js-1.7+-blue)]() [![Matter.js](https://img.shields.io/badge/Matter.js-0.19+-green)]() [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<img src="Assets/banner.png" alt="Snooker Game: CM2030 Graphics Programming midterm" width="100%"/>
 
-A physics-based snooker simulation with realistic ball dynamics, multiple gameplay modes, and an innovative timed precision challenge mode. Built with p5.js for rendering and Matter.js for rigid-body physics.
+<br/>
 
-## Overview
+[![Status: Complete](https://img.shields.io/badge/Status-Complete-brightgreen?style=for-the-badge)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+[![Module](https://img.shields.io/badge/CM2030-Graphics%20Programming-1f6f43?style=for-the-badge)]()
+[![Assessment](https://img.shields.io/badge/Assessment-Midterm-b9822a?style=for-the-badge)]()
 
-Snooker Game is an interactive simulation of the classic snooker sport, featuring a fully functional snooker table with pockets, cushions, and physics-accurate ball behavior. Players can aim and strike the cue ball using intuitive mouse and keyboard controls, with support for three standard gameplay modes plus an exclusive dynamic challenge mode (Mode 4).
+[![p5.js](https://img.shields.io/badge/p5.js-1.4.1-ED225D?style=flat-square&logo=p5dotjs&logoColor=white)]()
+[![Matter.js](https://img.shields.io/badge/Matter.js-0.18.0-4b5562?style=flat-square)]()
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)]()
+[![HTML5 Canvas](https://img.shields.io/badge/HTML5-Canvas-E34F26?style=flat-square&logo=html5&logoColor=white)]()
 
-## Gameplay
+**A full-size snooker table that runs in the browser.**<br/>
+p5.js draws the table and Matter.js runs the physics. There are three practice layouts, plus my own extension: a timed, three-ball precision challenge.
 
-![Snooker Game – Mode 1 Gameplay](Assets/snooker-mode1.png)
+[**🎬 Gameplay reel (55 s, 60 fps)**](Assets/gameplay-reel.mp4) •
+[**📼 Full demonstration (5 min)**](Documentation/GP-Demonstration.mp4) •
+[**▶ Play it**](#-run-it)
 
-## Key Results
+</div>
 
-| Feature | Details |
-|---------|---------|
-| **Table** | 1220×610px with realistic dimensions, pockets, and lines |
-| **Ball Physics** | Restitution (0.9), friction (0.005), air resistance (0.01) |
-| **Cue Control** | Dual input (mouse aiming + keyboard strength) with smooth animation |
-| **Game Modes** | 3 standard modes + 1 extension (4 total) |
-| **Collision Detection** | Cue-ball collision logging (red, colour, cushion) |
-| **Pocketing Logic** | Red removal, colour respotting, multi-ball error detection |
-| **Extension** | Mode 4 – Dynamic Precision Snooker (timed, sequenced, obstacles) |
+<br/>
 
-## What's Inside
+## 🎱 The break
 
-**Rendering:** p5.js canvas with detailed visual elements (gradient rim, shadow effects, beveled nuts, glow effects on pockets and D zone).
+<div align="center">
+<img src="Assets/hero-break.webp" alt="Placing the cue ball in the D, aiming, charging to full power and breaking the rack" width="94%"/>
+<br/>
+<sub>Mode 1: place the cue ball in the D, swing the cue around, charge the power to 0.90, then break. This is real gameplay, recorded frame by frame from the unmodified game.</sub>
+</div>
 
-**Physics Engine:** Matter.js rigid-body dynamics with custom cushion bodies, ball restitution, friction, and collision event handling.
+## 🕹️ Four ways to play
 
-**Game Logic:** Four modular state-based gameplay systems—standard modes (1–3) for practice, Mode 4 for challenge gameplay.
+| | |
+|:---:|:---:|
+| <img src="Assets/mode2.webp" alt="Mode 2: potting a red into the middle pocket" width="100%"/> | <img src="Assets/mode3.webp" alt="Mode 3: potting the pink, which re-spots" width="100%"/> |
+| **Mode 2: Random reds.** All 15 reds are scattered and the colours stay on their spots. Here a red goes into the middle pocket. | **Mode 3: Random reds and colours.** Every ball is scattered. A potted colour goes back to its own spot, like the pink here. |
 
-**Input System:** Hybrid mouse + keyboard control scheme with real-time cue angle adjustment and strength visualization.
+| Key | Mode | Layout |
+|:---:|------|--------|
+| <kbd>1</kbd> | **Standard rack** | 15 reds in a triangle, colours on their usual spots |
+| <kbd>2</kbd> | **Random reds** | Reds placed randomly with no overlaps, colours on their spots |
+| <kbd>3</kbd> | **Random reds & colours** | Every object ball placed randomly, with no overlaps |
+| <kbd>4</kbd> | **Precision Snooker** ⭐ | My extension: a timed, three-ball challenge (below) |
 
-**Extensibility:** Mode 4 introduces timed objectives, power-ups, dynamic pocket changes, and red ball obstacles—a novel gameplay mechanic beyond traditional snooker.
+## ⏱️ Mode 4: Precision Snooker
 
-## Quick Start
+<div align="center">
+<img src="Assets/mode4.webp" alt="Mode 4: potting yellow and then green into the designated pocket, with a power-up on the table" width="94%"/>
+<br/>
+<sub>The yellow goes into the glowing pocket. The designated pocket then moves on, and the green follows it. A <b>CUE</b> power-up spins on the table. The wait is sped up 10×.</sub>
+</div>
 
-**1. Open the game:**
-```
-Open index.html in a modern web browser (Chrome, Firefox, Safari, Edge)
-```
+<br/>
 
-**2. Select a game mode:**
-```
-Press '1' – Fixed ball positions (starting layout)
-Press '2' – Random red positions only
-Press '3' – Random red + coloured positions
-Press '4' – Mode 4 (Dynamic Precision Challenge)
-```
+You have **180 seconds** to pot **yellow → green → brown**, and each one must go into the **designated pocket**, which is ringed in gold.
 
-**3. Place the cue ball:**
-```
-Move your mouse inside the D zone (left side, semi-circle)
-Click to confirm placement
-```
+- 🎯 **The target moves.** The designated pocket moves to the next one every **30 seconds**, and the ball you need next has a pulsing ring around it.
+- 🟥 **Three reds are hazards.** Touching or potting a red, potting out of order, or using the wrong pocket ends the game straight away.
+- ⭐ **Power-ups** have a 1% chance per frame to spawn, last 10 seconds, and are collected by hitting them with the cue ball:
 
-**4. Aim and strike:**
-```
-Aiming: Move mouse or use Left/Right Arrow Keys
-Strength: Scroll mouse wheel or use Up/Down Arrow Keys
-Strike: Click mouse or press Spacebar
-```
+  | Power-up | Effect |
+  |:---:|---|
+  | **TIME** | Adds 15 seconds to the clock |
+  | **MOVE** | Moves every red to a new random spot |
+  | **CUE** | Pick the cue ball up and place it anywhere on the table, not just in the D |
 
-**5. View instructions:**
-```
-Press 'i' to toggle the instructions overlay at any time
-```
+The whole mode lives in its own file, [`mode4.js`](Project/mode4.js) (742 lines), with its own timer, HUD, power-up spawner and win/lose screens. None of the Mode 1–3 code had to change to add it.
 
-## Game Modes
+## 🎯 Anatomy of a shot
 
-**Mode 1: Standard Fixed**  
-Classic snooker setup with balls in starting positions. Red balls form a triangle, coloured balls fixed to their spots.
+<img src="Assets/shot-anatomy.png" alt="Five steps of a shot: place, aim, power, strike, physics" width="100%"/>
 
-**Mode 2: Random Reds**  
-Red balls spawn randomly across the table; coloured balls remain at fixed positions. Tests adaptability to varied layouts.
+The strike is animated, not instant. Strength sets the length of the animation (10–30 frames). The first **67%** pulls the cue back up to **100 px**, and the last **33%** drives it through the ball. Only on the final frame does Matter.js receive the impulse: `force = strength × 0.012`, along the cue's angle.
 
-**Mode 3: Full Random**  
-Both red and coloured balls spawn randomly, avoiding overlaps and invalid areas. Maximum difficulty for standard play.
-
-**Mode 4: Dynamic Precision Snooker (Extension)**  
-Timed challenge (180 seconds) requiring potting yellow → green → brown in sequence. Designated pocket changes every 30 seconds. Red balls act as obstacles; hitting one ends the game. Power-ups offer time extensions, red relocation, and unrestricted cue placement.
-
-## Controls
+## 🎮 Controls
 
 | Action | Mouse | Keyboard |
-|--------|-------|----------|
-| Aim | Move mouse | ← → Arrow Keys |
-| Strength | Scroll wheel | ↑ ↓ Arrow Keys |
-| Strike | Click | Spacebar |
-| Place cue ball | Click in D zone | — |
-| Switch mode | — | 1 / 2 / 3 / 4 |
-| Instructions | — | i |
+|---|---|---|
+| Place the cue ball | Move inside the D, then **click** | |
+| Aim | Move the mouse | <kbd>←</kbd> <kbd>→</kbd> |
+| Strength (0.1–0.9) | Scroll wheel | <kbd>↑</kbd> <kbd>↓</kbd> |
+| Strike | **Click** | <kbd>Space</kbd> |
+| Change mode | | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> |
+| How-to-play overlay | | <kbd>I</kbd> |
 
-## Tech Stack
+<img src="Assets/instructions.png" alt="In-game instruction overlays for Modes 1–3 and Mode 4" width="100%"/>
 
-- **Rendering:** p5.js (v1.7+)
-- **Physics:** Matter.js (v0.19+)
-- **Language:** JavaScript (ES6+)
-- **Canvas:** HTML5
+## 🧪 Under the hood
 
-## Key Features
+| | |
+|---|---|
+| **Table** | 1220 × 610 px playing surface (2:1) in a 40 px wooden rim. Ball diameter = table height ÷ 36, pocket radius = 1.5 × ball radius |
+| **Balls** | Matter.js circles: restitution `0.9`, friction `0.005`, air friction `0.01` |
+| **Cushions** | Six static polygon bodies angled into the pocket mouths: restitution `0.9`, friction `0` |
+| **Pockets** | A ball counts as potted once its centre is inside the pocket radius. Reds are removed, colours re-spot, and the cue ball goes back to the D |
+| **Fouls** | Pot two colours with one shot and both re-spot, with an on-screen warning |
+| **Collision log** | Every cue-ball contact is logged as `Cue-Red`, `Cue-Colour: <BALL>` or `Cue-Cushion` |
+| **Rendering** | Gradient wooden rim, layered cushion shadows, glowing pockets and D, bevelled rail markers, balls that rotate with the physics body |
 
-**Physics Realism:**
-- Ball restitution (0.9) and friction (0.005) create natural bouncing and deceleration
-- Cushion restitution (0.9) differs from ball restitution for realistic wall collisions
-- Air friction (0.01) gradually slows balls to rest
+```mermaid
+flowchart LR
+    M["main.js<br/>constants · table geometry · colours"] --> S
+    S["setupAndHelpers.js<br/>engine · cushions · pockets · ball layouts"] --> D
+    D["drawAndRendering.js<br/>draw loop · pocketing · power bar · overlay"]
+    I["inputAndCollisions.js<br/>mouse/keys · strike animation · collision log"] --> D
+    D -->|gameState 4| M4["mode4.js<br/>timer · designated pocket · power-ups · win/lose"]
+    S -.-> MJ[(Matter.js engine)]
+    I -.->|applyForce| MJ
+```
 
-**Cue Mechanics:**
-- Two-phase strike animation (pull-back 67% + strike 33%)
-- Strength ranges from 0.1 to 0.9, visually represented in a colour-gradient bar
-- Pull-back distance scales with strength (0–100 pixels)
-- Force magnitude clamped to prevent overshooting
+<details>
+<summary><b>📁 Project structure</b></summary>
 
-**Visual Polish:**
-- Gradient wood rim (#6B4226 → #8B4513)
-- Forest green table (#228B22) with white lines
-- Shadow layering on cushions for depth
-- Glow effects on pockets and D zone
-- Beveled metal nut details
-- Ball highlights and rotation animation
+```
+Snooker-Game/
+├── Project/                     ← the game
+│   ├── index.html
+│   ├── main.js                  205 lines · constants and globals
+│   ├── setupAndHelpers.js       254 lines · physics world and layouts
+│   ├── drawAndRendering.js      546 lines · rendering and pocketing
+│   ├── inputAndCollisions.js    384 lines · controls and cue strike
+│   ├── mode4.js                 742 lines · Precision Snooker
+│   └── libraries/               p5.js 1.4.1, Matter.js 0.18.0
+├── Documentation/
+│   └── GP-Demonstration.mp4     5-minute walkthrough
+└── Assets/                      README visuals and the gameplay reel
+```
 
-**Collision Logging:**
-- Console output for cue-ball impacts: "Cue-Red", "Cue-Colour: {COLOUR}", "Cue-Cushion"
-- Aids debugging and demonstrates collision detection accuracy
+</details>
 
-**Pocketing System:**
-- Red balls: Permanently removed from array and world
-- Coloured balls (single): Respotted at fixed default position
-- Coloured balls (multiple simultaneous): Error message, all respotted
-- Cue ball: Returns to D zone for re-placement
+## ▶ Run it
 
-## Assets
+```bash
+git clone https://github.com/naveenlabs/Snooker-Game.git
+cd Snooker-Game/Project
+python3 -m http.server 8000      # then open http://localhost:8000
+```
 
-The `/Assets/` folder contains screenshot galleries for all game modes:
+Or just open `Project/index.html` in a browser. The libraries are bundled in `Project/libraries/`, so nothing needs installing and it works offline.
 
-- **[snooker-mode1.png](Assets/snooker-mode1.png)** – Mode 1: Standard Fixed (classic snooker setup)
-- **[snooker-mode2.png](Assets/snooker-mode2.png)** – Mode 2: Random Reds (varied layouts)
-- **[snooker-mode3.png](Assets/snooker-mode3.png)** – Mode 3: Full Random (maximum difficulty)
-- **[snooker-mode4.png](Assets/snooker-mode4.png)** – Mode 4: Dynamic Precision Snooker (timed challenge)
+## 🎬 Video
 
-View all images in the [/Assets folder](Assets/)
+- **[Gameplay reel](Assets/gameplay-reel.mp4)**: 55 seconds at 1080p and 60 fps, covering all four modes. It was rendered frame by frame from the game itself, so no frames are dropped.
+- **[Full demonstration](Documentation/GP-Demonstration.mp4)**: the 5-minute coursework walkthrough of every mode, the physics, the collision logging and the Mode 4 extension ([also on Google Drive](https://drive.google.com/file/d/128rnCET-iymx92cSFB3T5KOheVKeMNB8/view?usp=sharing)).
 
-## Documentation
+## 👤 Author
 
-Complete project documentation is available in the `/Documentation` folder:
+**Dhanarasu Naveen** · BSc Computer Science (AI & Machine Learning), University of London (via SIM Singapore)
 
-- **Demo Video:** [Snooker Game Full Walkthrough](https://drive.google.com/file/d/128rnCET-iymx92cSFB3T5KOheVKeMNB8/view?usp=sharing) – Comprehensive demonstration of all 4 modes, physics mechanics, collision detection, and Mode 4 extension with console logging.
+## 📝 License
 
-## Code Architecture
+Released under the [MIT License](LICENSE).
 
-**main.js** – Global constants, table dimensions, ball properties, colour definitions.
-
-**setupAndHelpers.js** – Physics engine initialization, boundary/pocket/ball creation, position validation.
-
-**drawAndRendering.js** – Draw loop, visual rendering, pocketing logic, strength bar, instructions overlay.
-
-**inputAndCollisions.js** – Mouse/keyboard input handling, cue strike animation, collision event logging.
-
-**mode4.js** – Standalone Mode 4 implementation (742 lines) with timer, power-ups, designated pockets, and win/lose conditions.
-
-**Modular Design:** Each module handles a specific concern (setup, rendering, input, physics). Mode 4 is self-contained, enabling easy extension without affecting core gameplay.
-
-## Extension: Mode 4 – Dynamic Precision Snooker
-
-A unique gameplay mechanic combining time pressure, sequenced objectives, and dynamic obstacles:
-
-**Objective:** Pot yellow, then green, then brown before time expires (180 seconds).
-
-**Designated Pocket:** Changes every 30 seconds (random selection from 6 pockets).
-
-**Obstacles:** Red balls act as obstacles; hitting or potting one ends the game immediately.
-
-**Power-ups:** Randomly spawn with three types:
-- **Time:** +30 seconds
-- **Move Reds:** Relocate all red balls to new positions
-- **Place Cue:** Allow unrestricted cue ball placement (bypasses D zone constraint)
-
-**Why It's Unique:** Standard snooker focuses on scoring; Mode 4 emphasizes precision under time and spatial constraints. The dynamic pocket mechanic forces rapid re-strategizing, and power-up events create memorable moments. This mechanic has not been implemented in traditional snooker games.
-
-## Author
-
-**Dhanarasu Naveen**  
-Computer Science (AI & Machine Learning Specialisation)  
-University of London via SIM Singapore  
-
-## License
-
-MIT License – see [LICENSE](LICENSE) file for details.
+<div align="center">
+<br/>
+<sub>Built for <b>CM2030 Graphics Programming</b> (midterm) · BSc Computer Science, University of London</sub>
+</div>
